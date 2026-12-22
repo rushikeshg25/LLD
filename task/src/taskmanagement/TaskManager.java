@@ -1,6 +1,5 @@
 package taskmanagement;
 
-import javax.xml.crypto.Data;
 import java.util.Collection;
 import java.util.Date;
 import java.util.HashMap;
@@ -23,11 +22,10 @@ public class TaskManager {
         return instance;
     }
 
-    public void addTask(User user) throws Exception {
-        if(users.containsKey(user.getId())){
-            throw new Exception("User exists");
+    public void addTask(Task task) {
+        if (tasks.putIfAbsent(task.getId(), task) != null) {
+            throw new IllegalArgumentException("Task with ID already exists: " + task.getId());
         }
-        users.put(user.getId(),user);
     }
 
     public Task getTask(String taskId){
@@ -35,7 +33,7 @@ public class TaskManager {
     }
 
     public void removeTask(String taskId) throws Exception{
-        if(tasks.containsKey(taskId)){
+        if (!tasks.containsKey(taskId)) {
             throw new Exception("No such Task");
         }
         tasks.remove(taskId);
@@ -79,7 +77,7 @@ public class TaskManager {
         if (user == null) {
             throw new IllegalArgumentException("User with ID not found: " + userId);
         }
-        // Add logic to maintain a mapping of tasks to users if needed
+        task.setAssignedUser(user);
         System.out.println("Task " + taskId + " assigned to user " + userId);
     }
 
