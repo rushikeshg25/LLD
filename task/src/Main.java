@@ -21,7 +21,7 @@ public class Main {
                 "Create ER diagrams and schema for the project",
                 getDateOffsetFromToday(5), // 5 days from today
                 TaskStatus.PENDING,
-                TaskPriority.HIGH
+                TaskPriority.HIGH, null
         );
 
         Task task2 = new Task(
@@ -30,12 +30,12 @@ public class Main {
                 "Draft the API documentation",
                 getDateOffsetFromToday(10), // 10 days from today
                 TaskStatus.INPROGRESS,
-                TaskPriority.LOW
+                TaskPriority.LOW, null
         );
 
         // Add tasks to the TaskManager
-        taskManager.addTask(task1.getAssignedUser());
-        taskManager.addTask(task2.getAssignedUser());
+        taskManager.addTask(task1);
+        taskManager.addTask(task2);
 
         // Assign tasks to users
         taskManager.assignTaskToUser("T001", "U001");
